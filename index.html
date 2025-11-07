@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Radio Clube RP — Cidade RP</title>
+  <meta name="description" content="Site oficial da cidade RP — Radio Clube RP. Regras, VIP, Discord e informações da comunidade." />
+  <link rel="icon" href="data:;base64,iVBORw0KGgo=" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#94a3b8;
+      --accent:#ef4444;
+      --glass:rgba(255,255,255,0.04)
+    }
+    *{box-sizing:border-box}
+    html,body{
+      height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial;
+      color:#e6eef8;background:linear-gradient(180deg,#071023 0%, #071827 60%);
+      -webkit-font-smoothing:antialiased
+    }
+    .container{max-width:1100px;margin:0 auto;padding:32px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,#ef4444,#f97316);display:flex;align-items:center;justify-content:center;color:white;font-weight:800}
+    nav a{color:#cfe8ff;margin:0 10px;text-decoration:none;font-weight:600}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-top:36px}
+    .card{background:var(--card);padding:22px;border-radius:14px;box-shadow:0 6px 18px rgba(2,6,23,0.6)}
+    h1{font-size:34px;margin:0 0 8px}
+    p.lead{color:var(--muted);margin:0 0 18px}
+    .cta{display:inline-block;padding:12px 18px;border-radius:10px;background:linear-gradient(90deg,var(--accent),#f97316);color:white;font-weight:700;text-decoration:none}
+    .secondary{display:inline-block;padding:10px 14px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);text-decoration:none;margin-left:10px}
+
+    .features{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}
+    .feature{background:var(--glass);padding:12px;border-radius:10px}
+    .discord-card{display:flex;flex-direction:column;gap:12px}
+    .btn-discord{padding:12px;border-radius:10px;background:#5865f2;color:white;text-decoration:none;text-align:center;font-weight:700}
+    .vip-list{list-style:none;padding:0;margin:0}
+    .vip-list li{padding:10px 0;border-bottom:1px dashed rgba(255,255,255,0.03)}
+    main section{margin-top:26px}
+    footer{margin-top:40px;padding:26px 0;color:var(--muted);text-align:center}
+
+    /* mobile */
+    .mobile-nav{display:none}
+    #mobileMenu{display:none}
+    .mobile-nav a{color:white;text-decoration:none;font-weight:600;display:block;padding:6px 0}
+
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr;}
+      .logo{width:48px;height:48px}
+      .container{padding:18px}
+    }
+    @media (max-width:720px){
+      nav{display:none}
+      .mobile-nav{display:block}
+    }
+
+    .rules pre{white-space:pre-wrap;font-family:inherit;color:var(--muted);margin:0}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media (max-width:720px){.about-grid{grid-template-columns:1fr}}
+    .footer-links a{color:var(--muted);margin:0 8px;text-decoration:none}
+
+    /* ✅ LOJA (carros, casas, vip, motos) */
+    .store-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+    .store-tabs button{
+      background:#2b2142;
+      border:none;
+      color:white;
+      padding:8px 14px;
+      border-radius:8px;
+      font-weight:600;
+      cursor:pointer;
+      transition:.2s;
+    }
+    .store-tabs button:hover{background:#7e3ff2}
+    .store-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:14px;
+      margin-top:16px;
+    }
+    .item{
+      position:relative;
+      border-radius:12px;
+      overflow:hidden;
+      background:var(--glass);
+      cursor:pointer;
+    }
+    .item img{
+      width:100%;
+      height:200px;
+      object-fit:cover;
+      transition:.3s;
+    }
+    .item:hover img{transform:scale(1.07)}
+    .info{
+      position:absolute;
+      bottom:0;
+      width:100%;
+      padding:10px;
+      background:rgba(0,0,0,0.6);
+      color:white;
+      font-weight:700;
+      font-size:15px;
+    }
+    .hidden{display:none}
+
+    @media(max-width:800px){.store-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:500px){.store-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">R</div>
+        <div>
+          <div style="font-weight:800">Radio Clube RP</div>
+          <div style="font-size:13px;color:var(--muted)">Cidade RP — Estilo próprio</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#home">Início</a>
+        <a href="#vip">VIP</a>
+        <a href="#loja">Loja</a>
+        <a href="#regras">Regras</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#discord">Discord</a>
+      </nav>
+
+      <div class="mobile-nav">
+        <button class="hamburger" onclick="document.getElementById('mobileMenu').classList.toggle('show')">☰</button>
+      </div>
+    </header>
+
+    <div id="mobileMenu" class="card">
+      <a href="#home">Início</a>
+      <a href="#vip">VIP</a>
+      <a href="#loja">Loja</a>
+      <a href="#regras">Regras</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#discord">Discord</a>
+    </div>
+
+    <section id="home" class="hero">
+      <div>
+        <div class="card">
+          <h1>Bem-vindo à Radio Clube RP</h1>
+          <p class="lead">Servidor RP com sistema próprio — eventos, empregos e comunidade ativa.</p>
+
+          <a class="cta" href="#discord">Entrar no Discord</a>
+          <a class="secondary" href="#regras">Ver Regras</a>
+
+          <div class="features">
+            <div class="feature"><strong>Eventos semanais</strong><div style="color:var(--muted);font-size:13px">Corridas, roleplay e concursos.</div></div>
+            <div class="feature"><strong>Sistema de VIP</strong><div style="color:var(--muted);font-size:13px">Vantagens e canal exclusivo.</div></div>
+            <div class="feature"><strong>Suporte ativo</strong><div style="color:var(--muted);font-size:13px">Equipe 24 horas.</div></div>
+            <div class="feature"><strong>Economia e empregos</strong><div style="color:var(--muted);font-size:13px">Trabalhos, bancos, lojas e mais.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <aside>
+        <div class="card discord-card">
+          <div style="font-weight:700">Nosso Discord</div>
+          <a class="btn-discord" href="https://discord.gg/DwaZsnS3tP" target="_blank">Entrar no Discord</a>
+          <div style="color:var(--muted);font-size:13px">#regras • #suporte • #anuncios • #vip</div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <div style="font-weight:700">Área VIP</div>
+          <ul class="vip-list">
+            <li>Spawn personalizado</li>
+            <li>Itens exclusivos</li>
+            <li>Acesso a canais VIP</li>
+            <li>Atendimento prioritário</li>
+          </ul>
+          <div style="margin-top:8px"><a class="cta" href="#vip">Ver planos VIP</a></div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="vip" class="card">
+      <h2>Planos VIP</h2>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px">
+        <div style="background:var(--glass);padding:14px;border-radius:10px">
+          <div style="font-weight:800">VIP Bronze</div>
+          <div style="color:var(--muted)">Spawn custom + pacote inicial</div>
+          <div style="margin-top:8px;font-weight:700">R$ 8,00</div>
+        </div>
+        <div style="background:var(--glass);padding:14px;border-radius:10px">
+          <div style="font-weight:800">VIP Prata</div>
+          <div style="color:var(--muted)">Itens exclusivos + canal VIP</div>
+          <div style="margin-top:8px;font-weight:700">R$ 18,00</div>
+        </div>
+        <div style="background:var(--glass);padding:14px;border-radius:10px">
+          <div style="font-weight:800">VIP Ouro</div>
+          <div style="color:var(--muted)">Todas vantagens + prioridade total</div>
+          <div style="margin-top:8px;font-weight:700">R$ 35,00</div>
+        </div>
+      </div>
+      <p style="color:var(--muted);font-size:13px;margin-top:10px">* Preços de exemplo — ajuste conforme desejar.</p>
+    </section>
+
+
+    <!-- ✅ LOJA -->
+    <section id="loja" class="card">
+      <h2>Loja da Cidade</h2>
+      <p style="color:var(--muted);font-size:14px">Carros, mansões, VIPs e motos</p>
+
+      <div class="store-tabs">
+        <button onclick="showCat('vip')">🔥 VIP</button>
+        <button onclick="showCat('carros')">🚗 Carros</button>
+        <button onclick="showCat('casas')">🏠 Mansões</button>
+        <button onclick="showCat('motos')">🏍️ Motos</button>
+      </div>
+
+      <div id="cat-vip" class="store-grid">
+        <div class="item"><img src="https://via.placeholder.com/600x350?text=VIP+Ouro"><div class="info">VIP Ouro – R$35</div></div>
+        <div class="item"><img src="https://via.placeholder.com/600x350?text=VIP+Prata"><div class="info">VIP Prata – R$18</div></div>
+        <div class="item"><img src="https://via.placeholder.com/600x350?text=VIP+Bronze"><div class="info">VIP Bronze – R$8</div></div>
+      </div>
+
+      <div id="cat-carros" class="store-grid hidden">
+        <div class="item"><img src="https://via.placeholder.com/600x350?text=Lamborghini"><div class="info">Lamborghini – R$150</div></div>
+        <div class="item"><img src="https://via.placeholder.com/600x350?text=GTR"><div class="info">Nissan GTR – R$120</div></div>
+      </div>
+
+      <div id="cat-casas" class="store-grid hidden">
+        <div class="item"><img src="https://via.placeholder.com/600x350?text=Mansão+Luxo"><div class="info">Mansão Luxo – R$250</div></div>
+      </div>
+
+      <div id="cat-motos" class="store-grid hidden">
+        <div class="item"><img src="https://via.placeholder.com/600x350?text=Hayabusa"><div class="info">Hayabusa – R$80</div></div>
+      </div>
+
+    </section>
+
+
+    <section id="regras" class="card rules">
+      <h2>Regras da Cidade</h2>
+      <pre>
+1) Respeito entre jogadores.
+2) Proibido cheats, exploits e bugs.
+3) Sem divulgação de outros servidores.
+4) Respeitar staff sempre.
+5) Metagaming e Powergaming são proibidos.
+
+Regras completas no Discord — canal #regras.
+      </pre>
+    </section>
+
+    <section id="sobre" class="card">
+      <h2>Sobre a cidade</h2>
+      <div class="about-grid">
+        <div>
+          <p style="color:var(--muted)">Servidor focado em economia, eventos e RP sério. Comunidade ativa e acolhedora.</p>
+        </div>
+        <div>
+          <p style="color:var(--muted)"><strong>Contato:</strong> Tiago Silva • Discord oficial</p>
+          <p style="color:var(--muted)"><strong>IP do servidor:</strong> Coloque aqui quando tiver o IP.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="discord" class="card">
+      <h2>Discord Oficial</h2>
+      <a class="btn-discord" href="https://discord.gg/DwaZsnS3tP" target="_blank">Entrar no Discord</a>
+    </section>
+
+    <footer>
+      <div class="footer-links">
+        <a href="#regras">Regras</a> • <a href="#vip">VIP</a> • <a href="#sobre">Sobre</a>
+      </div>
+      <div style="margin-top:8px;color:var(--muted)">© Radio Clube RP — Criado por Tiago Silva</div>
+    </footer>
+  </div>
+
+  <script>
+    const mobileBtn = document.querySelector('.hamburger');
+    mobileBtn?.addEventListener('click', ()=>{
+      const mm = document.getElementById('mobileMenu');
+      mm.style.display = mm.style.display === 'block' ? 'none' : 'block';
+    });
+
+    // scroll suave
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const target = document.querySelector(a.getAttribute('href'));
+        if(target){ e.preventDefault(); target.scrollIntoView({behavior:'smooth'}); }
+      });
+    });
+
+    // ✅ troca das categorias da loja
+    function showCat(cat){
+      document.querySelectorAll('.store-grid').forEach(el=>el.classList.add('hidden'));
+      document.getElementById('cat-'+cat).classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
